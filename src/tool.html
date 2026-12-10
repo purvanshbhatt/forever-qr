@@ -1,0 +1,76 @@
+<section class="hero">
+<div class="wrap">
+  <h1>{{H1}}</h1>
+  <p class="lede">{{LEDE}}</p>
+  <div class="qr-app">
+    <div class="card form">
+      <div class="seg modes" role="group" aria-label="What the code holds">
+        <button type="button" data-mode="link">Link</button>
+        <button type="button" data-mode="wifi">Wi-Fi</button>
+        <button type="button" data-mode="contact">Contact</button>
+        <button type="button" data-mode="text">Text</button>
+        <button type="button" data-mode="email">Email</button>
+        <button type="button" data-mode="phone">Call</button>
+        <button type="button" data-mode="sms">SMS</button>
+        <button type="button" data-mode="check">Check an old code</button>
+      </div>
+      <div class="panels">
+        <div data-panel="link"><label class="f">Link to open<input class="in" id="l-url" inputmode="url" autocomplete="url" value="https://example.com/menu"></label>
+          <p class="note">Point it at your real page, not a short link, so nothing sits in between.</p></div>
+        <div data-panel="wifi" hidden><div class="grid2">
+          <label class="f">Network name<input class="in" id="w-ssid" value="Corner Cafe Guest" autocomplete="off"></label>
+          <label class="f">Password<input class="in" id="w-pass" value="coffee-2026" autocomplete="off"></label>
+          <label class="f">Security<select class="in" id="w-auth"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP (old)</option><option value="nopass">No password</option></select></label>
+          <label class="f chk"><span>Hidden network</span><input type="checkbox" id="w-hidden"></label></div>
+          <p class="note">Guests point their camera at it and join. Nothing to type.</p></div>
+        <div data-panel="contact" hidden><div class="grid2">
+          <label class="f">First name<input class="in" id="c-first" value="Ana"></label>
+          <label class="f">Last name<input class="in" id="c-last" value="Ruiz"></label>
+          <label class="f">Company<input class="in" id="c-org" value="Ruiz Design Studio"></label>
+          <label class="f">Job title<input class="in" id="c-title" value="Founder"></label>
+          <label class="f">Phone<input class="in" id="c-phone" inputmode="tel" value="+1 555 010 2000"></label>
+          <label class="f">Email<input class="in" id="c-email" inputmode="email" value="ana@example.com"></label>
+          <label class="f">Website<input class="in" id="c-url" inputmode="url" value="example.com"></label>
+          <label class="f">Address<input class="in" id="c-address" value=""></label></div>
+          <p class="note">Scanning it offers to save you as a contact, with no app and no link to break.</p></div>
+        <div data-panel="text" hidden><label class="f">Text<textarea class="in" id="t-text">Table 12. Order at the counter and tell us your table number.</textarea></label></div>
+        <div data-panel="email" hidden><div class="grid2">
+          <label class="f">To<input class="in" id="e-to" inputmode="email" value="hello@example.com"></label>
+          <label class="f">Subject<input class="in" id="e-subj" value="Booking request"></label></div>
+          <label class="f" style="margin-top:12px">Message<textarea class="in" id="e-body"></textarea></label></div>
+        <div data-panel="phone" hidden><label class="f">Phone number<input class="in" id="p-num" inputmode="tel" value="+1 555 010 2000"></label></div>
+        <div data-panel="sms" hidden><div class="grid2">
+          <label class="f">Phone number<input class="in" id="s-num" inputmode="tel" value="+1 555 010 2000"></label>
+          <label class="f">Message<input class="in" id="s-msg" value="Ready for pickup?"></label></div></div>
+        <div data-panel="check" hidden>
+          <label class="drop" id="ck-drop" for="ck-file"><strong>Drop a photo or screenshot of your QR code</strong><span>or choose an image. It is read on your device.</span></label>
+          <input type="file" id="ck-file" accept="image/*" class="vh">
+          <div id="ck-out" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="sample-note">Sample details are filled in so you can see how it works. Replace them with yours.</p>
+    </div>
+
+    <div class="card out">
+      <div class="tent" id="tent">
+        <input class="tent-title" id="card-title" aria-label="Headline printed above the code" value="Scan for our menu">
+        <div class="qr" id="qr" role="img" aria-label="Your QR code"></div>
+        <p class="tent-sub" id="card-sub"></p>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+      <div class="grid2 style">
+        <label class="f">Dots<input type="color" class="in" id="fg" value="#0d1321"></label>
+        <label class="f">Background<input type="color" class="in" id="bg" value="#ffffff"></label>
+        <label class="f">Damage tolerance<select class="in" id="ecc"><option value="L">Low (smallest code)</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Highest (for stickers and outdoors)</option></select></label>
+        <label class="f">PNG size<select class="in" id="px"><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></label>
+      </div>
+      <div class="row actions">
+        <button class="btn pri" id="dl-svg" type="button">Download SVG (for print)</button>
+        <button class="btn" id="dl-png" type="button">Download PNG</button>
+        <button class="btn" id="print" type="button">Print table card</button>
+      </div>
+      <p class="note" id="size-tip"></p>
+    </div>
+  </div>
+</div>
+</section>

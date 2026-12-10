@@ -1,0 +1,50 @@
+/* Forever QR. IDEA: a printed table tent that stays on the table for years. Cobalt ink on cool white; the live code is the picture. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f4fa,#0b0f19);--panel:light-dark(#fff,#141a29);--ink:light-dark(#0d1321,#e7eaf3);--mute:light-dark(#525b70,#9aa3b8);
+  --line:light-dark(#d9deea,#262e42);--acc:#2e4bff;--acc-ink:#fff;--bad:#d92d20;--good:#1f8a4c;--warn:#b25e09;
+  --foot-bg:#0d1321;--foot-ink:#e7eaf3}
+.hero{padding-block:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(32px,4.6vw,54px);max-width:20ch}
+.hero .lede{margin:12px 0 26px}
+.qr-app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.qr-app{grid-template-columns:minmax(0,1fr)}}
+.modes{margin-bottom:16px}
+.panels .grid2{margin-bottom:4px}
+.panels .note{margin:10px 0 0}
+label.chk{display:flex;align-items:center;gap:10px;align-self:end;min-height:44px}
+label.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.sample-note{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* The table tent: paper card with a fold line, always light so the code prints and scans like the real thing */
+.tent{background:#fff;color:#0d1321;border-radius:14px 14px 6px 6px;padding:22px 22px 18px;text-align:center;box-shadow:0 1px 0 #e3e7f1,0 18px 40px rgba(13,19,33,.18);border-top:10px solid var(--acc);position:relative}
+.tent::after{content:"";position:absolute;left:12px;right:12px;bottom:-10px;height:10px;background:linear-gradient(#cfd5e3,#eef1f7);border-radius:0 0 8px 8px}
+.tent-title{width:100%;border:0;background:transparent;text-align:center;font-weight:800;font-size:clamp(22px,2.4vw,28px);color:#0d1321;padding:4px;border-radius:8px}
+.tent-title:hover{background:#f2f4fa}
+.qr{width:min(100%,300px);aspect-ratio:1;margin:10px auto}
+.qr svg{width:100%;height:100%;display:block}
+.qr.broken{opacity:.15}
+.tent-sub{min-height:1.4em;margin:6px 0 0;font-size:15px;color:#525b70;white-space:pre-wrap}
+.status{margin:22px 0 14px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--good);background:color-mix(in srgb,var(--good) 12%,transparent);font-size:15px}
+.status.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.status.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.status:empty{display:none}
+.style{margin-bottom:14px}
+input[type=color].in{padding:4px;height:44px;cursor:pointer}
+.actions{margin-bottom:8px}
+.qr-app.checking{grid-template-columns:minmax(0,820px)}
+.qr-app.checking .out{display:none}
+.drop{display:grid;place-items:center;gap:4px;text-align:center;min-height:150px;padding:18px;border:2px dashed var(--line);border-radius:14px;cursor:pointer}
+.drop span{color:var(--mute);font-size:15px}
+.drop.over,.drop:hover{border-color:var(--acc)}
+#ck-out{display:grid;gap:12px;margin-top:14px}
+#ck-out .btn{justify-self:start}
+.decoded{margin:0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+
+/* Print: only the table card, full width of the page */
+@media print{
+  body *{visibility:hidden}
+  .tent,.tent *{visibility:visible}
+  .tent{position:fixed;left:0;top:0;width:100%;box-shadow:none;border:2px solid #0d1321;border-top-width:14px}
+  .tent::after{display:none}
+  .qr{width:12cm}
+}
